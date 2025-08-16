@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>VAILLA STORE | Phones · Laptops · Jewelry · Watches</title>
+<meta name="description" content="Premium phones, laptops, watches and jewelry — fast delivery, secure payments (MTN Mobile Money), and easy ordering."/>
+<style>
+  /* ---------- Variables ---------- */
+  :root{
+    --orange: #FF7A00;
+    --orange-2: #FF9A42;
+    --orange-dark:#E06B00;
+    --black:#0b0b0b;
+    --white:#ffffff;
+    --muted:#f6f6f6;
+    --card-radius:14px;
+    --max-w:1300px;
+    --shadow: 0 12px 30px rgba(11,11,11,0.08);
+    --glass: rgba(255,255,255,0.6);
+    --ease: cubic-bezier(.2,.9,.3,1);
+    --header-h:76px;
+    --phone: "+250791961601";
+  }
+
+  /* ---------- Reset ---------- */
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial; background:var(--muted); color:var(--black); -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  img{max-width:100%;display:block}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:var(--max-w);margin:0 auto;padding:18px}
+
+  /* ---------- Header ---------- */
+  header.site-header{
+    position:sticky;top:0;z-index:1000;
+    backdrop-filter: blur(6px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.7));
+    box-shadow: 0 2px 18px rgba(11,11,11,0.06);
+  }
+  .header-inner{height:var(--header-h);display:flex;align-items:center;gap:20px;justify-content:space-between;max-width:var(--max-w);margin:0 auto;padding:8px 18px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--black), #111);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(0,0,0,0.18)}
+  .brand h1{font-size:20px;margin:0;font-weight:800}
+  .tagline{font-size:12px;color:#666;margin-top:2px}
+
+  /* nav */
+  nav.topnav{display:flex;align-items:center;gap:14px}
+  .cat-btn{border:2px solid var(--orange);background:transparent;color:var(--orange);padding:8px 14px;border-radius:12px;font-weight:700;cursor:pointer;transition:all .25s var(--ease)}
+  .cat-btn[aria-pressed="true"], .cat-btn:hover{background:var(--orange); color:var(--white); box-shadow:0 6px 18px rgba(255,122,0,0.15)}
+  .lang-switch{display:flex;gap:8px;align-items:center}
+  .lang-switch button{background:transparent;border:2px solid transparent;padding:6px 10px;border-radius:10px;cursor:pointer}
+  .lang-switch button.active{background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 6px 18px rgba(255,122,0,0.12)}
+
+  /* Admin button */
+  .admin-btn {
+    background: #111 !important;
+    color: white !important;
+    border: none !important;
+    display: none;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{margin-top:18px;background:linear-gradient(90deg,var(--orange) 0%, rgba(255,255,255,0.95) 55%);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 480px;align-items:center;gap:18px;padding:34px}
+  .hero-left{padding:6px 10px}
+  .badge{display:inline-block;background:var(--black);color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,0.12);margin-bottom:18px}
+  .hero-title{font-size:34px;line-height:1.03;margin:0 0 12px 0;font-weight:900;animation: slideIn .9s var(--ease) both}
+  .hero-desc{color:#222;font-size:16px;margin-bottom:18px}
+  .hero-ctas{display:flex;gap:12px}
+  .btn{padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer;border:none;display:inline-flex;gap:10px;align-items:center}
+  .btn-primary{background:var(--black);color:var(--white);box-shadow:0 8px 26px rgba(0,0,0,0.12)}
+  .btn-secondary{background:var(--orange);color:var(--black)}
+  .hero-right{display:flex;align-items:center;justify-content:center}
+  .hero-image{width:100%;max-width:440px;border-radius:12px;overflow:hidden;transform:perspective(1000px) rotateY(-6deg) translateZ(0);box-shadow:0 30px 60px rgba(0,0,0,0.12)}
+  .hero-image img{width:100%;height:auto;display:block;transform-origin:center;transition:transform .9s var(--ease)}
+  .hero-image:hover img{transform:scale(1.03)}
+
+  @keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ---------- Controls / categories ---------- */
+  .controls{display:flex;gap:12px;align-items:center;margin:22px 0;flex-wrap:wrap}
+  .search{flex:1;display:flex;gap:8px}
+  .search input{flex:1;padding:10px 12px;border-radius:12px;border:1px solid #e6e6e6}
+  .filter{display:flex;gap:8px;align-items:center}
+
+  /* ---------- Product Grid ---------- */
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));align-items:start}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .26s var(--ease), box-shadow .26s var(--ease)}
+  .card:hover{transform:translateY(-10px);box-shadow:0 26px 60px rgba(0,0,0,0.12)}
+  .media{height:200px;overflow:hidden;position:relative}
+  .media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .card:hover .media img{transform:scale(1.06)}
+  .meta{padding:12px 14px}
+  .cat{font-size:12px;color:var(--orange);font-weight:800;text-transform:uppercase}
+  .title{font-size:16px;font-weight:800;margin:6px 0}
+  .desc{font-size:13px;color:#444;min-height:36px}
+  .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
+  .price{font-weight:900;color:var(--orange)}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .action-btn{flex:1;padding:10px 8px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;background:white;font-weight:800}
+  .call-btn{background:var(--orange);color:#000;border:none}
+  .detail-btn{background:var(--black);color:#fff;border:none}
+
+  /* product badge */
+  .badge-top{position:absolute;left:12px;top:12px;background:var(--orange);color:#fff;padding:6px 10px;border-radius:999px;font-weight:700;z-index:3;box-shadow:0 8px 20px rgba(255,122,0,0.12)}
+
+  /* ---------- Floating Order Icon (diabox) ---------- */
+  .float-order{
+    position:fixed;right:22px;bottom:22px;width:64px;height:64px;border-radius:18px;background:linear-gradient(180deg,var(--orange),var(--orange-2));display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(255,122,0,0.18);cursor:pointer;z-index:1200;
+    transition:transform .18s var(--ease)
+  }
+  .float-order:hover{transform:translateY(-6px)}
+  .float-order svg{width:28px;height:28px;color:#fff}
+
+  /* ---------- Modals ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;z-index:1200;padding:20px}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:14px;max-width:920px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,0.28);overflow:auto;max-height:90vh;position:relative}
+  .modal .modal-inner{display:grid;grid-template-columns:420px 1fr;gap:18px;padding:18px}
+  .modal .media{height:360px}
+  .close-x{position:absolute;right:12px;top:12px;background:#111;color:#fff;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer}
+
+  /* details */
+  .p-title{font-size:20px;font-weight:900;margin-bottom:6px}
+  .p-desc{color:#444;margin-bottom:10px}
+  .p-price{font-size:20px;color:var(--orange);font-weight:900;margin-bottom:12px}
+  .p-meta{display:flex;gap:12px;align-items:center;font-size:13px;color:#666;margin-bottom:12px}
+
+  .modal .modal-actions{display:flex;gap:12px;margin-top:12px}
+  .modal .modal-actions .btn{flex:1}
+
+  /* Order form modal variant */
+  .order-form-modal .modal-inner{grid-template-columns:1fr}
+  .form{padding:18px}
+  .form .field{margin-bottom:12px}
+  .form label{display:block;font-weight:700;margin-bottom:6px}
+  .form input,.form textarea,.form select{width:100%;padding:10px;border-radius:10px;border:1px solid #e6e6e6}
+  .form textarea{min-height:100px}
+
+  /* ---------- Admin Panel Styles ---------- */
+  .admin-panel {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 2000;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  
+  .admin-panel.show {
+    display: block;
+  }
+  
+  .admin-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .admin-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--orange);
+    margin: 0;
+  }
+  
+  .close-admin {
+    background: var(--black);
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+  }
+  
+  .admin-form .field {
+    margin-bottom: 15px;
+  }
+  
+  .admin-form label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  
+  .admin-form input,
+  .admin-form textarea,
+  .admin-form select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #e6e6e6;
+  }
+  
+  .admin-form textarea {
+    min-height: 80px;
+  }
+  
+  .admin-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  
+  .admin-btn {
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    border: none;
+    flex: 1;
+  }
+  
+  .admin-submit {
+    background: var(--orange);
+    color: white;
+  }
+  
+  .admin-cancel {
+    background: #f0f0f0;
+    color: #333;
+  }
+  
+  .image-preview {
+    width: 100%;
+    height: 200px;
+    background: #f6f6f6;
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .image-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  
+  .admin-message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    display: none;
+  }
+  
+  .admin-success {
+    background: #e6ffed;
+    color: #1a7f37;
+  }
+  
+  .admin-error {
+    background: #ffebe9;
+    color: #cf222e;
+  }
+
+  /* Password Protection */
+  .admin-login {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  .admin-login h2 {
+    color: var(--orange);
+    margin-top: 0;
+  }
+
+  /* ---------- Footer ---------- */
+  footer.site-footer{margin-top:40px;background:linear-gradient(180deg,var(--black), #111);color:#fff;padding:48px 18px;border-radius:12px}
+  .footer-inner{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+  .footer-brand h3{margin:0;font-weight:900}
+  .footer-col h4{margin:0 0 8px 0}
+  .socials{display:flex;gap:10px;margin-top:8px}
+  .socials a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.06);color:#fff}
+  .payment-icons{display:flex;gap:10px;margin-top:10px;align-items:center}
+  .copyright{margin-top:18px;color:rgba(255,255,255,0.6);font-size:13px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){
+    .hero{grid-template-columns:1fr; padding:26px}
+    .modal .modal-inner{grid-template-columns:1fr}
+    .footer-inner{grid-template-columns:1fr}
+    .hero-image{max-width:420px;margin:0 auto}
+  }
+  @media (max-width:560px){
+    .header-inner{padding:8px}
+    .brand h1{font-size:16px}
+    .badge{display:none}
+    .card{border-radius:12px}
+    .media{height:160px}
+    .modal .media{height:220px}
+  }
+
+  /* small accessibility focus */
+  .focus-ring:focus{outline:4px solid rgba(255,122,0,0.22);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="site-header" role="banner">
+  <div class="header-inner wrap" role="navigation" aria-label="Main">
+    <a class="brand" href="#">
+      <div class="logo" aria-hidden="true">
+        <!-- simple SVG monogram -->
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+          <rect width="24" height="24" rx="5" fill="#FF7A00"/>
+          <path d="M6 17L11 7l5 10" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <h1>VAILLA STORE</h1>
+        <div class="tagline">Phones · Laptops · Watches · Jewelry</div>
+      </div>
+    </a>
+
+    <nav class="topnav" aria-label="Categories">
+      <button class="cat-btn" data-cat="all" aria-pressed="true">All</button>
+      <button class="cat-btn" data-cat="phones" aria-pressed="false">Phones</button>
+      <button class="cat-btn" data-cat="laptops" aria-pressed="false">Laptops</button>
+      <button class="cat-btn" data-cat="watches" aria-pressed="false">Watches</button>
+      <button class="cat-btn" data-cat="jewelry" aria-pressed="false">Jewelry</button>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="lang-switch" aria-label="Language switch">
+        <button id="langEn" class="focus-ring active" title="English">EN</button>
+        <button id="langFr" class="focus-ring" title="Français">FR</button>
+      </div>
+      <a href="tel:+250791961601" class="cat-btn focus-ring" title="Call to order">Call: +250 791 961 601</a>
+      <!-- Admin Button (Hidden by default, appears only when #admin is in URL) -->
+      <a href="#admin" class="cat-btn admin-btn" id="adminBtn" title="Admin Panel">Admin</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Page wrapper ===== -->
+<main class="wrap" style="padding-top:18px">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-label="Featured">
+    <div class="hero-left">
+      <div class="badge">Free delivery over RWF 5,000</div>
+      <h2 class="hero-title" id="heroTitle">Top picks - Quality you can trust</h2>
+      <p class="hero-desc" id="heroDesc">Shop premium phones, performance laptops, timeless jewelry, and elegant watches. Secure payments with MTN Mobile Money or Cash on Delivery.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" id="browseBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 3h18v18H3z" stroke="#fff" stroke-width="1.2"/></svg> Shop Now</button>
+        <button class="btn btn-secondary" id="quickCall" onclick="location.href='tel:+250791961601'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.2a11 11 0 0 0 7.2 7.2l1.6-1.6a1 1 0 0 1 1-.2 9 9 0 0 0 2.7-.8 1 1 0 0 1 1 .2l1.6 1.6A2 2 0 0 1 22 18c0 2.8-1.7 4.9-3.8 6.3A20 20 0 0 1 2 6.9 3.9 3.9 0 0 1 6 3.1l1.6 1.6a1 1 0 0 1 .2 1 9 9 0 0 0-.2 2.5 1 1 0 0 1-.2 1z" stroke="#000" stroke-width="0" fill="#000"/></svg> Call to Order</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-image" aria-hidden="true">
+        <img src="11111111111111111111111.comphoto-1555774698-0b77e0d5fac6auto=format&fit=crop&w=1400&q=60" alt="Premium products hero">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Controls (search + sort) ===== -->
+  <div class="controls" style="margin-top:22px;align-items:center">
+    <div class="search" style="flex:1">
+      <input id="searchInput" type="search" placeholder="Search products, e.g. iPhone, MacBook..." aria-label="Search products" style="padding:12px;border-radius:12px;border:1px solid #eaeaea">
+      <button id="searchBtn" class="cat-btn" style="margin-left:8px">Search</button>
+    </div>
+    <div class="filter">
+      <label style="font-weight:700;margin-right:8px">Sort</label>
+      <select id="sortSelect" style="padding:10px;border-radius:10px;border:1px solid #e6e6e6">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price - Low to High</option>
+        <option value="price-desc">Price - High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ===== Product Grid ===== -->
+  <section id="productsSection" style="margin-top:18px">
+    <h3 style="margin:0 0 12px 0;font-size:20px;font-weight:900">Featured Collection</h3>
+    <div class="grid" id="productGrid" aria-live="polite" aria-atomic="true">
+
+      <!-- PRODUCT (data embedded for JS) -->
+      <!-- Each card contains data- attributes used by JS to populate product modal -->
+      <article class="card product-card" tabindex="0"
+        data-id="p1"
+        data-category="phones"
+        data-title="Samsung Galaxy S23 Ultra"
+        data-desc="Flagship Android phone with powerful camera, large AMOLED display and long battery life."
+        data-price="1200000"
+        data-old="1350000"
+        data-images='["https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=900&q=60","https://images.unsplash.com/photo-1580910051079-4a3acb2b2f6a?auto=format&fit=crop&w=900&q=60"]'
+      >
+        <div style="position:relative">
+          <span class="badge-top">Best seller</span>
+          <div class="media"><img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=900&q=60" alt="Samsung Galaxy S23 Ultra"></div>
+        </div>
+        <div class="meta">
+          <div class="cat">Phones</div>
+          <div class="title">Samsung Galaxy S23 Ultra</div>
+          <div class="desc">Galaxy S23 Ultra - camera powerhouse, premium design.</div>
+          <div class="price-row">
+            <div class="price">RWF 1,200,000</div>
+            <div style="color:#999;text-decoration:line-through">RWF 1,350,000</div>
+          </div>
+          <div class="actions">
+            <button class="action-btn call-btn focus-ring" data-tel="+250791961601">Call</button>
+            <button class="action-btn detail-btn focus-ring">Details</button>
+          </div>
+        </div>
+      </article>
+      
+
+      <article class="card product-card" tabindex="0"
+        data-id="p2" data-category="laptops"
+        data-title="MacBook Pro 14\" M2 Pro"
+        data-desc="Apple M2 Pro — unmatched performance for creatives and developers in a compact 14-inch body."
+        data-price="3500000"
+        data-old=""
+        data-images='["https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=900&q=60"]'
+      >
+        <div class="media"><img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=900&q=60" alt="MacBook Pro"></div>
+        <div class="meta">
+          <div class="cat">Laptops</div>
+          <div class="title">MacBook Pro 14" M2 Pro</div>
+          <div class="desc">Powerful laptop for pros - great battery & display.</div>
+          <div class="price-row">
+            <div class="price">RWF 3,500,000</div>
+            <div style="color:#999"></div>
+          </div>
+          <div class="actions">
+            <button class="action-btn call-btn focus-ring" data-tel="+250791961601">Call</button>
+            <button class="action-btn detail-btn focus-ring">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card product-card" tabindex="0"
+        data-id="p3" data-category="watches"
+        data-title="Rolex Datejust 41"
+        data-desc="Classic Rolex Datejust with premium finishing and timeless design."
+        data-price="8000000"
+        data-old=""
+        data-images='["https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=60"]'
+      >
+        <div style="position:relative">
+          <span class="badge-top">New</span>
+          <div class="media"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=60" alt="Rolex"></div>
+        </div>
+        <div class="meta">
+          <div class="cat">Watches</div>
+          <div class="title">Rolex Datejust 41</div>
+          <div class="desc">Timeless luxury watch - excellent investment piece.</div>
+          <div class="price-row">
+            <div class="price">RWF 8,000,000</div>
+          </div>
+          <div class="actions">
+            <button class="action-btn call-btn focus-ring" data-tel="+250791961601">Call</button>
+            <button class="action-btn detail-btn focus-ring">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card product-card" tabindex="0"
+        data-id="p4" data-category="jewelry"
+        data-title="18K Gold Necklace"
+        data-desc="18 karat solid gold necklace, perfect for special occasions."
+        data-price="450000"
+        data-old="550000"
+        data-images='["https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=60"]'
+      >
+        <div class="media"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=60" alt="Gold Necklace"></div>
+        <div class="meta">
+          <div class="cat">Jewelry</div>
+          <div class="title">18K Gold Necklace</div>
+          <div class="desc">Elegant 18K necklace - perfect gift, timeless shine.</div>
+          <div class="price-row">
+            <div class="price">RWF 450,000</div>
+            <div style="color:#999;text-decoration:line-through">RWF 550,000</div>
+          </div>
+          <div class="actions">
+            <button class="action-btn call-btn focus-ring" data-tel="+250791961601">Call</button>
+            <button class="action-btn detail-btn focus-ring">Details</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- Floating order icon (diabox) -->
+<button class="float-order" id="openOrder" title="Place Order" aria-label="Place Order">
+  <!-- shopping bag icon -->
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M6 7h12l-1 12H7L6 7z" fill="#fff"/>
+    <path d="M9 7a3 3 0 0 1 6 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<!-- Product Detail Modal -->
+<div class="overlay" id="detailOverlay" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal" role="document" aria-labelledby="modalTitle">
+    <button class="close-x" id="closeDetail" aria-label="Close">&times;</button>
+    <div class="modal-inner">
+      <div class="media" id="modalMedia">
+        <!-- gallery appended here -->
+      </div>
+      <div style="padding:18px">
+        <h2 class="p-title" id="modalTitle">Product Title</h2>
+        <div class="p-meta" id="modalMeta">
+          <div>Category: <strong id="modalCategory"></strong></div>
+          <div id="modalStock" style="color:green;font-weight:700">In stock</div>
+        </div>
+        <div class="p-desc" id="modalDesc">Full description here.</div>
+        <div class="p-price" id="modalPrice">RWF 0</div>
+        <div class="modal-actions">
+          <a id="modalCall" class="btn btn-secondary" href="#" role="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.2a11 11 0 0 0 7.2 7.2l1.6-1.6" stroke="#000" stroke-width="0" fill="#000"/></svg> Call</a>
+          <button id="modalOrder" class="btn btn-primary">Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Order Modal -->
+<div class="overlay" id="orderOverlay" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal order-form-modal" role="document" aria-labelledby="orderTitle">
+    <button class="close-x" id="closeOrder" aria-label="Close">&times;</button>
+    <div class="modal-inner">
+      <div class="media" style="background:linear-gradient(180deg,#111,#222);display:flex;align-items:center;justify-content:center;color:#fff">
+        <div style="text-align:center;padding:6px">
+          <h3 style="margin:0 0 8px 0">Place an Order</h3>
+          <p style="opacity:.9;margin:0">Call: <strong>+250 791 961 601</strong></p>
+          <p style="opacity:.8;font-size:13px;margin-top:6px">Or complete the form to get a call back.</p>
+        </div>
+      </div>
+
+      <div class="form" style="padding:18px">
+        <h3 id="orderTitle">Order Details</h3>
+        <form id="orderForm">
+          <div class="field">
+            <label for="oName">Full name</label>
+            <input id="oName" name="name" type="text" required>
+          </div>
+          <div class="field">
+            <label for="oPhone">Phone number</label>
+            <input id="oPhone" name="phone" type="tel" required placeholder="+250 7XX XXX XXX">
+          </div>
+          <div class="field">
+            <label for="oProduct">Product</label>
+            <select id="oProduct" name="product" required>
+              <option value="">— choose —</option>
+              <option>Samsung Galaxy S23 Ultra</option>
+              <option>MacBook Pro 14&quot; M2 Pro</option>
+              <option>Rolex Datejust 41</option>
+              <option>18K Gold Necklace</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="oDelivery">Delivery method</label>
+            <select id="oDelivery" name="delivery" required>
+              <option>Standard (3-5 days) - Free</option>
+              <option>Express (1-2 days) - RWF 10,000</option>
+              <option>Pickup (Kigali)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="oPayment">Payment method</label>
+            <select id="oPayment" name="payment" required>
+              <option>MTN Mobile Money</option>
+              <option>Cash on Delivery</option>
+              <option>Credit/Debit Card</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="oAddress">Delivery address</label>
+            <textarea id="oAddress" name="address" required></textarea>
+          </div>
+          <div style="margin-top:12px">
+            <button type="submit" class="btn btn-primary" style="width:100%">Submit Order</button>
+          </div>
+          <div id="orderMsg" style="margin-top:12px;font-size:14px;color:green;display:none">Order submitted - we will call you shortly with payment details.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Panel (hidden by default) -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-container">
+    <div class="admin-header">
+      <h2 class="admin-title">Add New Product</h2>
+      <button class="close-admin" id="closeAdmin">&times;</button>
+    </div>
+    
+    <form class="admin-form" id="adminForm">
+      <div class="field">
+        <label for="productTitle">Product Title</label>
+        <input type="text" id="productTitle" required>
+      </div>
+      
+      <div class="field">
+        <label for="productCategory">Category</label>
+        <select id="productCategory" required>
+          <option value="">Select category</option>
+          <option value="phones">Phones</option>
+          <option value="laptops">Laptops</option>
+          <option value="watches">Watches</option>
+          <option value="jewelry">Jewelry</option>
+        </select>
+      </div>
+      
+      <div class="field">
+        <label for="productDesc">Description</label>
+        <textarea id="productDesc" required></textarea>
+      </div>
+      
+      <div class="field">
+        <label for="productPrice">Price (RWF)</label>
+        <input type="number" id="productPrice" required>
+      </div>
+      
+      <div class="field">
+        <label for="productOldPrice">Old Price (RWF) - optional</label>
+        <input type="number" id="productOldPrice">
+      </div>
+      
+      <div class="field">
+        <label for="productBadge">Badge - optional</label>
+        <select id="productBadge">
+          <option value="">No badge</option>
+          <option value="Best seller">Best seller</option>
+          <option value="New">New</option>
+          <option value="Sale">Sale</option>
+        </select>
+      </div>
+      
+      <div class="field">
+        <label for="productImages">Image URLs (one per line)</label>
+        <textarea id="productImages" placeholder="https://example.com/image1.jpg\nhttps://example.com/image2.jpg" required></textarea>
+      </div>
+      
+      <div class="admin-actions">
+        <button type="submit" class="admin-btn admin-submit">Add Product</button>
+        <button type="button" class="admin-btn admin-cancel" id="cancelAdmin">Cancel</button>
+      </div>
+      
+      <div class="admin-message" id="adminMessage"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal" style="max-width: 450px;">
+    <div class="admin-login">
+      <h2>Admin Login</h2>
+      <form id="loginForm">
+        <div class="field">
+          <label for="adminEmail">Email</label>
+          <input type="email" id="adminEmail" required>
+        </div>
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" required>
+        </div>
+        <div class="admin-actions">
+          <button type="submit" class="admin-btn admin-submit">Login</button>
+        </div>
+        <div class="admin-message" id="loginMessage"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer" role="contentinfo">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo" style="width:56px;height:56px">
+          <svg viewBox="0 0 24 24" width="30" height="30"><rect width="24" height="24" rx="5" fill="#fff"/><path d="M6 17L11 7l5 10" stroke="#FF7A00" stroke-width="1.6" fill="none"/></svg>
+        </div>
+        <div>
+          <h3 style="margin:0">Black & Orange</h3>
+          <div style="opacity:.85">Premium Boutique - Rwanda</div>
+        </div>
+      </div>
+      <p style="opacity:.85;margin-top:12px">Authentic products - official warranties - secure payments</p>
+      <div style="margin-top:12px">
+        <div class="socials" aria-label="Social links">
+          <a href="#" aria-label="Facebook" class="focus-ring" title="Facebook">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.36 2 2 6.48 2 12.07 2 17.03 5.66 21.1 10.44 21.87v-6.88H8.07v-2.92h2.37V9.02c0-2.34 1.4-3.63 3.48-3.63.997 0 1.86.074 2.11.107v2.31h-1.36c-1.07 0-1.28.51-1.28 1.26v1.66h2.56l-.41 2.92h-2.15v6.88C18.34 21.1 22 17.03 22 12.07z" fill="#fff"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="focus-ring" title="Instagram">
+            <svg viewBox="0 0 24 24" width="16" height="16"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.4" fill="none"/><circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="1.4" fill="none"/></svg>
+          </a>
+          <a href="#" aria-label="WhatsApp" class="focus-ring" title="WhatsApp">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967..." fill="#fff"/></svg>
+          </a>
+        </div>
+        <div class="payment-icons" aria-hidden="true">
+          <div style="background:#dda408;padding:6px;border-radius:8px"><strong style="color:#000000;padding:2px 6px;border-radius:6px">MTN</strong></div>
+          <div style="background:#721dcc;padding:6px;border-radius:8px">Visa</div>
+          <div style="background:#e01414;padding:6px;border-radius:8px">Mastercard</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul style="list-style:none;padding-left:0;opacity:.9">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#order">Place Order</a></li>
+        <li><a href="#features">Why Choose Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item"><div style="color:var(--orange);font-weight:800;margin-right:8px">☎</div> <div><strong>+250 791 961 601</strong><div style="opacity:.8;font-size:13px">Call or WhatsApp</div></div></div>
+      <div class="footer-contact-item"><div style="color:var(--orange);font-weight:800;margin-right:8px">📧</div><div>sales@byboutique.rw</div></div>
+      <div style="margin-top:8px;opacity:.8">Open: Mon–Sat 9:00–18:00</div>
+    </div>
+
+    <div style="grid-column:1/-1;margin-top:10px;border-top:1px solid rgba(255,255,255,0.06);padding-top:14px;text-align:center">
+      <div class="copyright">© <span id="yr"></span> Black & Orange Boutique — All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- Helpers ----------
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
+  const phone = '+250791961601';
+
+  // set copyright year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // ---------- Simple Product Storage ----------
+  let products = [
+    {
+      id: 'p1',
+      category: 'phones',
+      title: 'Samsung Galaxy S23 Ultra',
+      desc: 'Flagship Android phone with powerful camera, large AMOLED display and long battery life.',
+      price: 1200000,
+      oldPrice: 1350000,
+      images: [
+        'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=900&q=60',
+        'https://images.unsplash.com/photo-1580910051079-4a3acb2b2f6a?auto=format&fit=crop&w=900&q=60'
+      ],
+      badge: 'Best seller'
+    },
+    {
+      id: 'p2',
+      category: 'laptops',
+      title: 'MacBook Pro 14" M2 Pro',
+      desc: 'Apple M2 Pro — unmatched performance for creatives and developers in a compact 14-inch body.',
+      price: 3500000,
+      images: [
+        'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=900&q=60'
+      ]
+    },
+    {
+      id: 'p3',
+      category: 'watches',
+      title: 'Rolex Datejust 41',
+      desc: 'Classic Rolex Datejust with premium finishing and timeless design.',
+      price: 8000000,
+      images: [
+        'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=60'
+      ],
+      badge: 'New'
+    },
+    {
+      id: 'p4',
+      category: 'jewelry',
+      title: '18K Gold Necklace',
+      desc: '18 karat solid gold necklace, perfect for special occasions.',
+      price: 450000,
+      oldPrice: 550000,
+      images: [
+        'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=60'
+      ]
+    }
+  ];
+
+  // Password Protection
+  const ADMIN_PASSWORD = 'admin123'; // Change this to your preferred password
+  const loginOverlay = $('#loginOverlay');
+  const loginForm = $('#loginForm');
+
+  // Check for admin access
+  function checkAdminAccess() {
+    if(window.location.hash === '#admin') {
+      loginOverlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  // Login form submission
+  loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const password = $('#adminPassword').value;
+    
+    if(password === ADMIN_PASSWORD) {
+      loginOverlay.classList.remove('show');
+      $('#adminPanel').classList.add('show');
+      $('#adminBtn').style.display = 'block';
+    } else {
+      $('#loginMessage').textContent = 'Incorrect password!';
+      $('#loginMessage').className = 'admin-message admin-error';
+      $('#loginMessage').style.display = 'block';
+    }
+  });
+
+  // Close admin panel
+  $('#closeAdmin').addEventListener('click', function() {
+    $('#adminPanel').classList.remove('show');
+    window.location.hash = '';
+    $('#adminBtn').style.display = 'none';
+  });
+
+  // Cancel button in admin form
+  $('#cancelAdmin').addEventListener('click', function() {
+    $('#adminForm').reset();
+    $('#adminMessage').style.display = 'none';
+  });
+
+  // Load products on page load
+  window.addEventListener('load', function() {
+    renderProducts();
+    checkAdminAccess();
+  });
+
+  // Render products to the page
+  function renderProducts() {
+    const productGrid = $('#productGrid');
+    productGrid.innerHTML = '';
+    
+    products.forEach(product => {
+      const productCard = document.createElement('article');
+      productCard.className = 'card product-card';
+      productCard.tabIndex = 0;
+      productCard.dataset.id = product.id;
+      productCard.dataset.category = product.category;
+      productCard.dataset.title = product.title;
+      productCard.dataset.desc = product.desc;
+      productCard.dataset.price = product.price;
+      productCard.dataset.old = product.oldPrice || '';
+      productCard.dataset.images = JSON.stringify(product.images);
+      
+      let badgeHtml = '';
+      if(product.badge) {
+        badgeHtml = `<span class="badge-top">${product.badge}</span>`;
+      }
+      
+      let oldPriceHtml = '';
+      if(product.oldPrice) {
+        oldPriceHtml = `<div style="color:#999;text-decoration:line-through">RWF ${product.oldPrice.toLocaleString()}</div>`;
+      }
+      
+      productCard.innerHTML = `
+        <div style="position:relative">
+          ${badgeHtml}
+          <div class="media"><img src="${product.images[0]}" alt="${product.title}"></div>
+        </div>
+        <div class="meta">
+          <div class="cat">${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</div>
+          <div class="title">${product.title}</div>
+          <div class="desc">${product.desc.split('.').shift()}.</div>
+          <div class="price-row">
+            <div class="price">RWF ${product.price.toLocaleString()}</div>
+            ${oldPriceHtml}
+          </div>
+          <div class="actions">
+            <button class="action-btn call-btn focus-ring" data-tel="${phone}">Call</button>
+            <button class="action-btn detail-btn focus-ring">Details</button>
+          </div>
+        </div>
+      `;
+      
+      productGrid.appendChild(productCard);
+      
+      // Add event listeners
+      productCard.addEventListener('keydown', e=> { if(e.key==='Enter') openDetail(productCard); });
+      $$('.detail-btn', productCard).forEach(btn => {
+        btn.addEventListener('click', () => openDetail(productCard));
+      });
+    });
+    
+    // Animate cards
+    $$('.product-card').forEach((c,i) => setTimeout(()=> c.classList.add('show'), i*80));
+  }
+
+  // ---------- Product detail modal ----------
+  const detailOverlay = $('#detailOverlay');
+  const closeDetail = $('#closeDetail');
+  const modalTitle = $('#modalTitle');
+  const modalDesc = $('#modalDesc');
+  const modalPrice = $('#modalPrice');
+  const modalCategory = $('#modalCategory');
+  const modalMedia = $('#modalMedia');
+  const modalCall = $('#modalCall');
+  const modalOrder = $('#modalOrder');
+
+  function openDetail(card){
+    const title = card.dataset.title;
+    const desc = card.dataset.desc;
+    const price = Number(card.dataset.price || 0);
+    const old = card.dataset.old || '';
+    const cat = card.dataset.category || '';
+    const images = JSON.parse(card.dataset.images || '[]');
+
+    modalTitle.textContent = title;
+    modalDesc.textContent = desc;
+    modalCategory.textContent = cat;
+    modalPrice.textContent = 'RWF ' + price.toLocaleString();
+    modalCall.setAttribute('href','tel:' + phone);
+    modalOrder.onclick = ()=> { openOrderModal(title); };
+
+    // build gallery
+    modalMedia.innerHTML = '';
+    if(images.length){
+      const gallery = document.createElement('div');
+      gallery.style.display = 'flex';
+      gallery.style.gap = '8px';
+      gallery.style.flexDirection = 'column';
+      const main = document.createElement('div');
+      main.style.height = '100%';
+      const mainImg = document.createElement('img');
+      mainImg.src = images[0];
+      mainImg.style.width = '100%';
+      mainImg.style.height = '100%';
+      mainImg.style.objectFit = 'cover';
+      main.appendChild(mainImg);
+      gallery.appendChild(main);
+
+      if(images.length>1){
+        const thumbs = document.createElement('div');
+        thumbs.style.display='flex';thumbs.style.gap='8px';thumbs.style.marginTop='8px';
+        images.forEach((src,i)=>{
+          const t = document.createElement('img');
+          t.src = src;
+          t.style.width='72px';t.style.height='48px';t.style.objectFit='cover';t.style.borderRadius='8px';t.style.cursor='pointer';t.style.boxShadow='0 6px 20px rgba(0,0,0,0.12)';
+          t.onclick = ()=> { mainImg.src = src; };
+          thumbs.appendChild(t);
+        });
+        gallery.appendChild(thumbs);
+      }
+      modalMedia.appendChild(gallery);
+    } else {
+      modalMedia.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;background:#fafafa">No image</div>';
+    }
+
+    detailOverlay.classList.add('show'); detailOverlay.setAttribute('aria-hidden','false');
+  }
+
+  closeDetail.addEventListener('click', ()=> { detailOverlay.classList.remove('show'); detailOverlay.setAttribute('aria-hidden','true'); });
+  detailOverlay.addEventListener('click', e => { if(e.target === detailOverlay) closeDetail.click(); });
+
+  // wire detail buttons and card clicks
+  $$('.detail-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const card = e.target.closest('.product-card');
+      openDetail(card);
+    });
+  });
+
+  // ---------- Call buttons ----------
+  $$('.call-btn').forEach(b=>{
+    b.addEventListener('click', e=>{
+      const tel = e.currentTarget.dataset.tel || phone;
+      window.location.href = 'tel:' + tel;
+    });
+  });
+
+  // ---------- Floating Order Modal ----------
+  const orderOverlay = $('#orderOverlay');
+  const openOrderBtn = $('#openOrder');
+  const closeOrder = $('#closeOrder');
+  openOrderBtn.addEventListener('click', ()=> openOrderModal());
+  closeOrder.addEventListener('click', ()=> { orderOverlay.classList.remove('show'); orderOverlay.setAttribute('aria-hidden','true'); });
+  orderOverlay.addEventListener('click', e => { if(e.target === orderOverlay) closeOrder.click(); });
+
+  function openOrderModal(prefillProduct){
+    if(prefillProduct) $('#oProduct').value = prefillProduct;
+    orderOverlay.classList.add('show'); orderOverlay.setAttribute('aria-hidden','false');
+    // focus first field
+    setTimeout(()=> $('#oName').focus(), 200);
+  }
+
+  // modal order button from product detail
+  modalOrder.addEventListener('click', ()=> {
+    detailOverlay.classList.remove('show');
+    openOrderModal(modalTitle.textContent);
+  });
+
+  // ---------- Order Form submit ----------
+  const orderForm = $('#orderForm');
+  const orderMsg = $('#orderMsg');
+  orderForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    // basic validation
+    const name = $('#oName').value.trim();
+    const phoneVal = $('#oPhone').value.trim();
+    const productVal = $('#oProduct').value;
+    const address = $('#oAddress').value.trim();
+    if(!name||!phoneVal||!productVal||!address){ alert('Please complete all fields.'); return; }
+
+    // show simulated instructions
+    orderMsg.style.display = 'block';
+    orderMsg.textContent = 'Order received! We will call you shortly to confirm and provide payment instructions.';
+    // if MTN payment would be selected, show instruction after 1.2s (simulation)
+    setTimeout(()=> {
+      const payment = $('#oPayment').value;
+      if(payment && payment.includes('MTN')){
+        alert('MTN Mobile Money selected. After confirmation, send payment to: +250 791 961 601 (merchant) — Reference: BYORDER');
+      } else {
+        alert('Thanks! Our agent will contact you to confirm order and payment.');
+      }
+      orderForm.reset();
+      setTimeout(()=> { orderMsg.style.display = 'none'; orderOverlay.classList.remove('show'); orderOverlay.setAttribute('aria-hidden','true'); }, 800);
+    }, 900);
+  });
+
+  // ---------- Sort select (simple demo) ----------
+  $('#sortSelect').addEventListener('change', e=>{
+    const v = e.target.value;
+    let cards = Array.from($$('.product-card'));
+    if(v === 'price-asc') cards.sort((a,b)=> Number(a.dataset.price) - Number(b.dataset.price));
+    if(v === 'price-desc') cards.sort((a,b)=> Number(b.dataset.price) - Number(a.dataset.price));
+    if(v === 'featured') cards.sort((a,b)=> a.dataset.id.localeCompare(b.dataset.id));
+    // re-append
+    cards.forEach(c => $('#productGrid').appendChild(c));
+    // reveal
+    cards.forEach((c,i)=> setTimeout(()=> c.classList.add('show'), i*60));
+  });
+
+  // ---------- Language toggle (EN/FR) ----------
+  const langEn = $('#langEn');
+  const langFr = $('#langFr');
+  langEn.addEventListener('click', ()=> setLanguage('en'));
+  langFr.addEventListener('click', ()=> setLanguage('fr'));
+  function setLanguage(l){
+    if(l==='en'){ langEn.classList.add('active'); langFr.classList.remove('active'); }
+    else { langFr.classList.add('active'); langEn.classList.remove('active'); }
+    // adapt UI (simple)
+    if(l==='fr'){
+      $('#heroTitle').textContent = 'Top choix — qualité sur laquelle vous pouvez compter';
+      $('#heroDesc').textContent = "Découvrez nos téléphones haut de gamme, ordinateurs puissants, montres élégantes et bijoux raffinés. Paiement sécurisé via MTN Mobile Money.";
+      $('#browseBtn').innerHTML = 'Acheter';
+      $('#quickCall').innerHTML = 'Appeler';
+    } else {
+      $('#heroTitle').textContent = 'Top picks — Quality you can trust';
+      $('#heroDesc').textContent = 'Shop premium phones, performance laptops, timeless jewelry, and elegant watches. Secure payments with MTN Mobile Money or Cash on Delivery.';
+      $('#browseBtn').innerHTML = 'Shop Now';
+      $('#quickCall').innerHTML = 'Call to Order';
+    }
+  }
+
+  // ---------- Category filtering ----------
+  const catBtns = $$('.cat-btn');
+  function setActiveCategory(cat){
+    catBtns.forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.cat===cat ? 'true' : 'false');
+    });
+    // animate and filter
+    $$('.product-card').forEach((card, idx) => {
+      const matches = (cat==='all' || card.dataset.category === cat);
+      if(matches){
+        card.style.display = ''; // show
+        // slight stagger animation
+        setTimeout(()=> card.classList.add('show'), 40 + idx*30);
+      } else {
+        card.classList.remove('show');
+        setTimeout(()=> card.style.display = 'none', 250);
+      }
+    });
+  }
+  // init
+  catBtns.forEach(b => b.addEventListener('click', ()=> setActiveCategory(b.dataset.cat)));
+  setActiveCategory('all');
+
+  // ---------- Search ----------
+  $('#searchBtn').addEventListener('click', ()=>{
+    const q = $('#searchInput').value.trim().toLowerCase();
+    if(!q){ setActiveCategory('all'); return;}
+    $$('.product-card').forEach(card=>{
+      const t = (card.dataset.title + ' ' + card.dataset.desc).toLowerCase();
+      const show = t.includes(q);
+      card.style.display = show ? '' : 'none';
+      if(show) setTimeout(()=>card.classList.add('show'),50);
+    });
+  });
+
+  // Enter key search
+  $('#searchInput').addEventListener('keydown', e => { if(e.key === 'Enter'){ $('#searchBtn').click(); }});
+
+  // ---------- Admin Form Submission ----------
+  $('#adminForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form values
+    const newProduct = {
+      id: 'p' + (products.length + 1),
+      category: $('#productCategory').value,
+      title: $('#productTitle').value.trim(),
+      desc: $('#productDesc').value.trim(),
+      price: Number($('#productPrice').value.trim()),
+      oldPrice: $('#productOldPrice').value.trim() ? Number($('#productOldPrice').value.trim()) : null,
+      badge: $('#productBadge').value || null,
+      images: $('#productImages').value.trim().split('\n').filter(url => url.trim() !== '')
+    };
+    
+    // Validate
+    if(!newProduct.title || !newProduct.category || !newProduct.desc || !newProduct.price || newProduct.images.length === 0) {
+      showAdminMessage('Please fill all required fields.', 'error');
+      return;
+    }
+    
+    // Add to products array
+    products.push(newProduct);
+    
+    // Show success
+    showAdminMessage('Product added successfully!', 'success');
+    
+    // Reset form
+    $('#adminForm').reset();
+    
+    // Refresh products
+    renderProducts();
+    
+    // Close after delay
+    setTimeout(() => {
+      $('#adminMessage').style.display = 'none';
+    }, 3000);
+  });
+
+  function showAdminMessage(text, type) {
+    $('#adminMessage').textContent = text;
+    $('#adminMessage').className = 'admin-message admin-' + type;
+    $('#adminMessage').style.display = 'block';
+  }
+
+  // ---------- Accessibility: keyboard close modals ---------
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape'){
+      if(detailOverlay.classList.contains('show')) closeDetail.click();
+      if(orderOverlay.classList.contains('show')) closeOrder.click();
+      if($('#adminPanel').classList.contains('show')) $('#closeAdmin').click();
+      if(loginOverlay.classList.contains('show')) {
+        loginOverlay.classList.remove('show');
+        window.location.hash = '';
+      }
+    }
+  });
+</script>
+</body>
+</html>
